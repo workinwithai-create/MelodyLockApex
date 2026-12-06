@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MelodyLockApex — Apex Piano Hook Desk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: system-ui, -apple-system, sans-serif; background: #0a0a0a; color: #eee; margin: 0; padding: 16px; }
+.container { max-width: 960px; margin: auto; }
+h1 { color: #ff9900; margin-bottom: 4px; }
+.subtitle { color: #aaa; margin-top: 0; }
+label { display: block; margin: 10px 0 4px; font-weight: 500; }
+input, select, button { padding: 10px 12px; font-size: 16px; border-radius: 6px; border: 1px solid #333; background: #1a1a1a; color: #eee; }
+button { background: #ff9900; color: #000; border: none; cursor: pointer; font-weight: 600; margin: 4px 6px 4px 0; }
+button:hover { background: #ffaa22; }
+#progress, #status { margin: 10px 0; min-height: 1.4em; }
+#status { color: #0f0; }
+.playhead-wrap { height: 28px; background: #222; border-radius: 4px; margin: 12px 0; position: relative; overflow: hidden; }
+#playhead { position: absolute; top: 0; left: 0; height: 100%; width: 3px; background: #ff9900; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.part-controls { display: flex; gap: 16px; margin: 8px 0; }
+.note { font-size: 0.85em; color: #888; margin-top: 20px; }
+#currentChord { font-size: 1.4em; color: #ff9900; font-weight: 600; min-height: 1.6em; }
+.lights { display: flex; gap: 4px; margin: 8px 0; }
+.light { width: 12px; height: 12px; border-radius: 50%; background: #333; }
+.light.on { background: #ff9900; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>MelodyLockApex</h1>
+<p class="subtitle">Apex next-level live piano chord bed + scale-locked melody hook. Your BPM, key, and 4-chord progression first. Break the 8-bar trap with DAW-ready export.</p>
+<div id="progress">Tap Play to load samples and start audio</div>
+<div id="status">Stopped</div>
+<div id="currentChord">—</div>
+<div class="playhead-wrap"><div id="playhead"></div></div>
+<div class="lights" id="lights"></div>
+<div class="controls">
+<label>BPM <input type="number" id="bpm" min="60" max="180" value="92" style="width:80px"></label>
+<label>Key <select id="key">
+<option value="0">C</option><option value="1">C#</option><option value="2">D</option><option value="3">D#</option>
+<option value="4">E</option><option value="5">F</option><option value="6">F#</option><option value="7">G</option>
+<option value="8">G#</option><option value="9">A</option><option value="10">A#</option><option value="11">B</option>
+</select></label>
+<label>Chords <input type="text" id="chords" value="Am F C G" placeholder="Am F C G" style="width:200px"></label>
+<label>Bars <select id="bars"><option value="4">4</option><option value="8" selected>8</option><option value="16">16</option></select></label>
+<label>Recipe <select id="recipe">
+<option value="locked-hook">Locked Hook</option>
+<option value="arpeggio">Arpeggio</option>
+<option value="pentatonic">Pentatonic</option>
+<option value="call-response">Call-Response</option>
+<option value="stepwise">Stepwise</option>
+</select></label>
+</div>
+<div class="part-controls">
+<label><input type="checkbox" id="muteChords"> Mute Chords</label>
+<label>Chord Vol <input type="range" id="volChords" min="0" max="100" value="45"></label>
+<label><input type="checkbox" id="muteMelody"> Mute Melody</label>
+<label>Melody Vol <input type="range" id="volMelody" min="0" max="100" value="75"></label>
+</div>
+<div>
+<button id="play">Play</button>
+<button id="stop">Stop</button>
+<button id="exportWav">Export WAV (loop)</button>
+<button id="exportWavTail">Export WAV (with tail)</button>
+<button id="exportMid">Export MIDI</button>
+</div>
+<p class="note">On iOS the silent switch mutes Web Audio. Changes to BPM, key, chords, recipe, mutes, or volumes apply within one bar while playing. Export is exactly the bar length at 48 kHz 24-bit, first downbeat at sample 0, seamless loop by folding the ring-out tail. Peak ≤ −1 dBFS. Matching multi-track MIDI. Seeded humanize live only (export grid-exact). Free.</p>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
